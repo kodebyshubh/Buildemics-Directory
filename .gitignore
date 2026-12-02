@@ -28,3 +28,8 @@ npm-debug.log*
 .neon
 
 /lib/generated/prisma
+
+# playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
