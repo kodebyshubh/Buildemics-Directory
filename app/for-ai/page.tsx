@@ -32,7 +32,7 @@ export default function ForAiPage() {
         {ENDPOINTS.map(([path, what, type]) => (
           <li key={path} className="card p-4">
             <a href={path} className="font-mono text-sm font-semibold break-all text-spark hover:underline">{absolute(path)}</a>
-            <p className="mt-1 text-sm text-ink/70">{what} <span className="text-ink/45">({type})</span></p>
+            <p className="mt-1 text-sm text-ink/70">{what} <span className="text-ink/70">({type})</span></p>
           </li>
         ))}
       </ul>

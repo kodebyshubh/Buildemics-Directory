@@ -32,13 +32,13 @@ export default async function FindPage({ searchParams }: PageProps<"/find">) {
               <Link href={`/s/${h.profile.slug}`} className="font-semibold text-spark hover:underline">{h.profile.displayName}</Link>
               {h.profile.isFeatured ? <span className="ml-2 text-xs font-semibold text-deep">Buildemics Researcher</span> : null}
               {h.profile.headline ? <p className="text-sm">{h.profile.headline}</p> : null}
-              <p className="mt-1 text-xs text-ink/60">Why: {h.reasons.join("; ") || "general match"}</p>
+              <p className="mt-1 text-xs text-ink/70">Why: {h.reasons.join("; ") || "general match"}</p>
             </li>
           ))}
-          {hits.length === 0 ? <li className="text-ink/60">No matching students.</li> : null}
+          {hits.length === 0 ? <li className="text-ink/70">No matching students.</li> : null}
         </ol>
       ) : (
-        <p className="mt-6 text-ink/60">Describe who you are looking for in plain words.</p>
+        <p className="mt-6 text-ink/70">Describe who you are looking for in plain words.</p>
       )}
     </main>
   );

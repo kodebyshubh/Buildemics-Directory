@@ -28,10 +28,10 @@ export default async function Home() {
             </p>
             <form action="/students" className="mt-8 flex max-w-xl flex-col gap-2 rounded-[1.25rem] bg-white p-2 shadow-xl shadow-spark/10 ring-1 ring-ink/10 sm:flex-row" role="search">
               <label htmlFor="hq" className="sr-only">Ask the directory</label>
-              <input id="hq" name="q" className="flex-1 rounded-xl px-4 py-3 text-base outline-none placeholder:text-ink/40" placeholder="Ask the directory: who works on..." />
+              <input id="hq" name="q" className="flex-1 rounded-xl px-4 py-3 text-base outline-none placeholder:text-ink/55" placeholder="Ask the directory: who works on..." />
               <button type="submit" className="btn-primary px-6 py-3">Search</button>
             </form>
-            <p className="mt-3 flex flex-wrap gap-2 text-sm text-ink/55">
+            <p className="mt-3 flex flex-wrap gap-2 text-sm text-ink/70">
               Try:
               {EXAMPLES.map((e) => (
                 <Link key={e} href={`/students?q=${encodeURIComponent(e)}`} className="rounded-full bg-white px-3 py-0.5 ring-1 ring-ink/10 hover:text-spark hover:ring-spark/40">{e}</Link>
@@ -54,7 +54,7 @@ export default async function Home() {
               <div>
                 <p className="eyebrow">Featured</p>
                 <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Buildemics Researchers</h2>
-                <p className="mt-1 text-ink/65">Students who completed a mentored research programme with Buildemics.</p>
+                <p className="mt-1 text-ink/70">Students who completed a mentored research programme with Buildemics.</p>
               </div>
               <Link href="/students?featured=1" className="btn-secondary">All researchers</Link>
             </div>
@@ -79,7 +79,7 @@ export default async function Home() {
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-4">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-spark text-sm font-bold text-white">{i + 1}</span>
-                  <span><strong className="block">{t}</strong><span className="text-ink/65">{d}</span></span>
+                  <span><strong className="block">{t}</strong><span className="text-ink/70">{d}</span></span>
                 </li>
               ))}
             </ol>
@@ -103,7 +103,7 @@ export default async function Home() {
 function Stat({ label, value, accent = false }: { label: string; value: number; accent?: boolean }) {
   return (
     <div className={`rounded-[var(--radius-card)] p-5 ${accent ? "bg-deep text-white" : "bg-white ring-1 ring-ink/10"}`}>
-      <dt className={`text-sm ${accent ? "text-white/75" : "text-ink/55"}`}>{label}</dt>
+      <dt className={`text-sm ${accent ? "text-white/75" : "text-ink/70"}`}>{label}</dt>
       <dd className="mt-1 text-4xl font-semibold tracking-tight">{value}</dd>
     </div>
   );

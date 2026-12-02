@@ -54,7 +54,7 @@ export function ProfileCard({ profile: p, reasons }: CardProps) {
           <Avatar name={p.displayName} isFeatured={p.isFeatured} />
           <div className="min-w-0">
             <h3 className="truncate font-semibold group-hover:text-spark">{p.displayName}</h3>
-            <p className="truncate text-xs text-ink/55">{metaLine(p) || "Buildemics student"}</p>
+            <p className="truncate text-xs text-ink/70">{metaLine(p) || "Buildemics student"}</p>
           </div>
         </div>
         {p.isFeatured ? (
@@ -64,18 +64,18 @@ export function ProfileCard({ profile: p, reasons }: CardProps) {
         ) : null}
         {p.headline ? <p className="mt-3 line-clamp-2 text-[15px] leading-snug font-medium">{p.headline}</p> : null}
         {p.isFeatured && p.researchTitle ? (
-          <p className="mt-2 line-clamp-2 text-sm text-ink/65 italic">&ldquo;{p.researchTitle}&rdquo;</p>
+          <p className="mt-2 line-clamp-2 text-sm text-ink/70 italic">&ldquo;{p.researchTitle}&rdquo;</p>
         ) : research ? (
-          <p className="mt-2 line-clamp-2 text-sm text-ink/65">Research: {research.title}</p>
+          <p className="mt-2 line-clamp-2 text-sm text-ink/70">Research: {research.title}</p>
         ) : null}
         <ul className="mt-auto flex flex-wrap gap-1.5 pt-4" aria-label="Skills">
           {p.skills.slice(0, 4).map((s) => (
             <li key={s} className="chip">{s}</li>
           ))}
-          {p.skills.length > 4 ? <li className="chip bg-chalk text-ink/55">+{p.skills.length - 4}</li> : null}
+          {p.skills.length > 4 ? <li className="chip bg-chalk text-ink/70">+{p.skills.length - 4}</li> : null}
         </ul>
         {reasons?.length ? (
-          <ul className="mt-3 space-y-0.5 border-t border-dashed border-ink/10 pt-3 text-xs text-ink/60" aria-label="Why this matched">
+          <ul className="mt-3 space-y-0.5 border-t border-dashed border-ink/10 pt-3 text-xs text-ink/70" aria-label="Why this matched">
             {reasons.map((r) => (
               <li key={r}><span className="font-semibold text-spark">Match</span> {r}</li>
             ))}

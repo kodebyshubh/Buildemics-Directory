@@ -6,6 +6,8 @@ import type { NextConfig } from "next";
  * a correct status code.
  */
 const nextConfig: NextConfig = {
+  // Metadata always goes in <head>, not streamed: unknown AI crawlers must see it too.
+  htmlLimitedBots: /.*/,
   turbopack: {
     rules: {
       "*.css": {

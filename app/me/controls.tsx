@@ -46,7 +46,7 @@ export function ConsentControl({ consentGiven, guardianConfirmed }: ConsentProps
         />
         <span>
           <span className="block font-semibold">Show my profile in the Buildemics public directory</span>
-          <span className="block text-sm text-ink/60">
+          <span className="block text-sm text-ink/70">
             Off by default. You can turn it off any time; your page then disappears from the directory, search and AI indexes.
           </span>
         </span>

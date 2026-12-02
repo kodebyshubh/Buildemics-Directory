@@ -46,7 +46,7 @@ body {
   @apply rounded-[var(--radius-card)] border border-ink/10 bg-white;
 }
 @utility input {
-  @apply w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-[15px] outline-none placeholder:text-ink/40 focus:border-spark focus:ring-2 focus:ring-spark/20;
+  @apply w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-[15px] outline-none placeholder:text-ink/55 focus:border-spark focus:ring-2 focus:ring-spark/20;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-ink/80;

@@ -39,7 +39,7 @@ export function Editor({ initial, isLive, slug }: Props) {
   }
 
   const visibility = (f: HideableField) => (
-    <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-xs font-medium text-ink/60">
+    <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-xs font-medium text-ink/70">
       <input type="checkbox" checked={!isHidden(f)} onChange={() => toggleHidden(f)} className="accent-spark" data-testid={`show-${f}`} />
       Show publicly
     </label>
@@ -66,7 +66,7 @@ export function Editor({ initial, isLive, slug }: Props) {
         <div className="grid gap-5 md:grid-cols-2">
           <Field id="fullName" label="Full name" flag={state.aiFlags.fullName}>
             <input id="fullName" className="input" value={state.fullName} maxLength={80} onChange={(e) => setScalar("fullName", e.target.value)} />
-            <label className="mt-2 flex items-center gap-2 text-xs text-ink/65">
+            <label className="mt-2 flex items-center gap-2 text-xs text-ink/70">
               <input
                 type="checkbox"
                 className="accent-spark"
@@ -97,7 +97,7 @@ export function Editor({ initial, isLive, slug }: Props) {
           </Field>
           <Field id="contactEmail" label="Contact email" flag={state.aiFlags.contactEmail} extra={visibility("contactEmail")}>
             <input id="contactEmail" type="email" className="input" value={state.contactEmail ?? ""} onChange={(e) => setScalar("contactEmail", e.target.value)} />
-            <p className="mt-1 text-xs text-ink/50">Hidden by default. Students under 18: we suggest keeping it hidden.</p>
+            <p className="mt-1 text-xs text-ink/70">Hidden by default. Students under 18: we suggest keeping it hidden.</p>
           </Field>
           <div className="md:col-span-2">
             <Field id="headline" label="Headline" flag={state.aiFlags.headline}>
@@ -161,7 +161,7 @@ function Section({ step, title, hint, extra, children }: { step?: string; title:
         <div>
           {step ? <p className="eyebrow">{step}</p> : null}
           <h2 className="mt-1 text-lg font-semibold">{title}</h2>
-          <p className="mt-1 text-sm text-ink/60">{hint}</p>
+          <p className="mt-1 text-sm text-ink/70">{hint}</p>
         </div>
         {extra}
       </div>

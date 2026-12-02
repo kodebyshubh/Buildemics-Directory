@@ -53,14 +53,14 @@ export function ImportPanel({ onDraft }: Props) {
       <div className="bg-gradient-to-r from-lilac/25 via-lavender to-white px-6 py-5">
         <p className="eyebrow">Step 2</p>
         <h2 id="import-heading" className="mt-1 text-lg font-semibold">Let AI draft your profile</h2>
-        <p className="mt-1 text-sm text-ink/65">
+        <p className="mt-1 text-sm text-ink/70">
           It only uses what is in your upload, and shows where each value came from. Scanned PDFs work too.
         </p>
       </div>
       <div className="grid gap-4 p-6 md:grid-cols-2">
         <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-spark/30 bg-lavender/40 px-4 py-8 text-center hover:border-spark/60">
           <span className="text-sm font-semibold text-deep">{fileName ?? "Choose resume PDF"}</span>
-          <span className="text-xs text-ink/55">PDF up to 4 MB. Stored privately, never shown publicly.</span>
+          <span className="text-xs text-ink/70">PDF up to 4 MB. Stored privately, never shown publicly.</span>
           <input
             ref={fileRef}
             type="file"

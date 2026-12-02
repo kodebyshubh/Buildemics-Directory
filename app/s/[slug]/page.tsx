@@ -19,9 +19,11 @@ export async function generateMetadata({ params }: PageProps<"/s/[slug]">): Prom
   const { slug } = await params;
   const p = await load(slug);
   if (!p) return { title: "Profile not found", robots: { index: false } };
-  const description = [p.headline, p.isFeatured ? "Buildemics Researcher." : null, p.skills.slice(0, 5).join(", ")]
+  const skills = p.skills.slice(0, 5).join(", ");
+  const description = [p.headline, p.isFeatured ? "Buildemics Researcher" : null, skills ? `Skills: ${skills}` : null]
     .filter(Boolean)
-    .join(" ")
+    .map((s) => String(s).replace(/[.\s]+$/, ""))
+    .join(". ")
     .slice(0, 160);
   return {
     title: p.isFeatured ? `${p.displayName}, Buildemics Researcher` : p.displayName,
@@ -47,7 +49,7 @@ export default async function ProfilePage({ params }: PageProps<"/s/[slug]">) {
       <section className={p.isFeatured ? "relative overflow-hidden bg-gradient-to-br from-deep via-spark to-lilac text-white" : "border-b border-ink/5 bg-white"}>
         {p.isFeatured ? <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" /> : null}
         <div className="relative mx-auto w-full max-w-5xl px-5 py-10 sm:py-14">
-          <nav aria-label="Breadcrumb" className={`mb-6 text-sm ${p.isFeatured ? "text-white/75" : "text-ink/55"}`}>
+          <nav aria-label="Breadcrumb" className={`mb-6 text-sm ${p.isFeatured ? "text-white/75" : "text-ink/70"}`}>
             <Link href="/students" className="hover:underline">Students</Link> <span aria-hidden>/</span> {p.displayName}
           </nav>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
@@ -56,7 +58,7 @@ export default async function ProfilePage({ params }: PageProps<"/s/[slug]">) {
               {p.isFeatured ? <div className="mb-2"><span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold ring-1 ring-white/30">★ Buildemics Researcher</span></div> : null}
               <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{p.displayName}</h1>
               {p.headline ? <p className={`mt-2 text-lg ${p.isFeatured ? "text-white/90" : "text-ink/75"}`}>{p.headline}</p> : null}
-              {meta.length ? <p className={`mt-2 text-sm ${p.isFeatured ? "text-white/75" : "text-ink/55"}`}>{meta.join(" · ")}</p> : null}
+              {meta.length ? <p className={`mt-2 text-sm ${p.isFeatured ? "text-white/75" : "text-ink/70"}`}>{meta.join(" · ")}</p> : null}
             </div>
             <ShareButton url={url} title={`${p.displayName} on Buildemics`} />
           </div>
@@ -116,7 +118,7 @@ function ProjectList({ id, title, items }: { id: string; title: string; items: P
         {items.map((pr) => (
           <li key={pr.title} className="card p-5">
             <h3 className="font-semibold">{pr.url ? <a href={pr.url} rel="nofollow noopener noreferrer" target="_blank" className="hover:text-spark">{pr.title} ↗</a> : pr.title}</h3>
-            {pr.role ? <p className="text-xs font-medium text-ink/55">{pr.role}</p> : null}
+            {pr.role ? <p className="text-xs font-medium text-ink/70">{pr.role}</p> : null}
             {pr.summary ? <p className="mt-2 text-ink/75">{pr.summary}</p> : null}
             {pr.tools.length ? <ul className="mt-3 flex flex-wrap gap-1.5">{pr.tools.map((t) => <li key={t} className="chip bg-chalk text-ink/70">{t}</li>)}</ul> : null}
           </li>
@@ -141,9 +143,9 @@ function AiPreview({ markdown, slug }: { markdown: string; slug: string }) {
     <details className="card group p-5" data-testid="ai-preview">
       <summary className="cursor-pointer list-none">
         <span className="eyebrow">How AI sees this profile</span>
-        <span className="mt-1 block text-sm text-ink/60 group-open:hidden">Open to preview what ChatGPT, Claude or Perplexity read.</span>
+        <span className="mt-1 block text-sm text-ink/70 group-open:hidden">Open to preview what ChatGPT, Claude or Perplexity read.</span>
       </summary>
-      <pre className="mt-3 max-h-80 overflow-auto rounded-xl bg-ink p-3 text-[11px] leading-relaxed whitespace-pre-wrap text-chalk">{markdown}</pre>
+      <pre className="mt-3 max-h-80 overflow-auto rounded-xl bg-ink p-3 text-xs leading-relaxed whitespace-pre-wrap text-chalk">{markdown}</pre>
       <p className="mt-3 flex flex-wrap gap-3 text-xs">
         <a className="font-semibold text-spark hover:underline" href={`/s/${slug}.md`}>Markdown</a>
         <a className="font-semibold text-spark hover:underline" href={`/s/${slug}/data.json`}>JSON</a>

@@ -5,8 +5,8 @@ const STYLES: Record<string, { label: string; cls: string }> = {
   unverified: { label: "Please check", cls: "bg-amber-50 text-amber-900 ring-amber-200" },
   generated: { label: "Written by AI", cls: "bg-lavender text-deep ring-lilac/50" },
   removed: { label: "Some items removed", cls: "bg-sky-50 text-sky-900 ring-sky-200" },
-  missing: { label: "Not found", cls: "bg-ink/5 text-ink/60 ring-ink/10" },
-  edited: { label: "Edited by you", cls: "bg-white text-ink/60 ring-ink/15" },
+  missing: { label: "Not found", cls: "bg-ink/5 text-ink/70 ring-ink/10" },
+  edited: { label: "Edited by you", cls: "bg-white text-ink/70 ring-ink/15" },
 };
 
 /** Shows how the AI got a value, with the quote from the source as a tooltip/detail. */
@@ -30,5 +30,5 @@ export function FlagNote({ flag }: { flag: Flag }) {
   if (!flag || flag.status === "edited") return null;
   const parts = [flag.note, flag.evidence ? `Source: "${flag.evidence}"` : null].filter(Boolean);
   if (!parts.length) return null;
-  return <p className="mt-1 text-xs text-ink/55">{parts.join(" ")}</p>;
+  return <p className="mt-1 text-xs text-ink/70">{parts.join(" ")}</p>;
 }

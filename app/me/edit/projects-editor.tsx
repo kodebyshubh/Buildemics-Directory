@@ -76,7 +76,7 @@ export function ProjectsEditor({ projects, onChange }: Props) {
               <TagInput id={`ptl-${i}`} values={p.tools} max={12} placeholder="Python, microscopy..." onChange={(tools) => update(i, { tools })} />
             </div>
           </div>
-          {p.evidence ? <p className="mt-2 text-xs text-ink/50">Source: &ldquo;{p.evidence}&rdquo;</p> : null}
+          {p.evidence ? <p className="mt-2 text-xs text-ink/70">Source: &ldquo;{p.evidence}&rdquo;</p> : null}
         </fieldset>
       ))}
       <button type="button" className="btn-secondary" disabled={projects.length >= 12} onClick={() => onChange([...projects, { ...EMPTY }])}>

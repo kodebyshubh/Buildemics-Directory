@@ -57,7 +57,7 @@ export function AuthForm({ mode, next }: AuthFormProps) {
             minLength={isSignup ? 8 : undefined}
             required
           />
-          {isSignup ? <p className="mt-1 text-xs text-ink/55">At least 8 characters.</p> : null}
+          {isSignup ? <p className="mt-1 text-xs text-ink/70">At least 8 characters.</p> : null}
         </div>
         {state.error ? (
           <p role="alert" className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{state.error}</p>
@@ -65,13 +65,13 @@ export function AuthForm({ mode, next }: AuthFormProps) {
         <Submit label={isSignup ? "Create account" : "Log in"} />
       </form>
 
-      <div className="flex items-center gap-3 text-xs text-ink/45">
+      <div className="flex items-center gap-3 text-xs text-ink/70">
         <span className="h-px flex-1 bg-ink/10" /> or <span className="h-px flex-1 bg-ink/10" />
       </div>
 
       <form action={demoLoginAction}>
         <DemoButton />
-        <p className="mt-2 text-center text-xs text-ink/55">Shared test account. Anything you publish there is public until you remove it.</p>
+        <p className="mt-2 text-center text-xs text-ink/70">Shared test account. Anything you publish there is public until you remove it.</p>
       </form>
 
       <p className="text-center text-sm text-ink/70">

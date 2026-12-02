@@ -31,13 +31,14 @@ export default async function StudentsPage({ searchParams }: PageProps<"/student
       <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
         {q ? <>Results for &ldquo;{q}&rdquo;</> : "Meet the students"}
       </h1>
-      <p className="mt-2 mb-6 text-ink/65">
+      <p className="mt-2 mb-6 text-ink/70">
         {hits.length} {hits.length === 1 ? "student" : "students"}
         {researchers && !q ? `, ${researchers} Buildemics ${researchers === 1 ? "Researcher" : "Researchers"} first` : ""}.
         {q && result.mode === "hybrid" ? " Ranked by meaning and keywords." : ""}
       </p>
       <DirectoryFiltersForm facets={facets} filters={filters} q={q} />
 
+      <h2 className="sr-only">Students</h2>
       {hits.length ? (
         <ul className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3" data-testid="results">
           {hits.map((h) => (
@@ -49,7 +50,7 @@ export default async function StudentsPage({ searchParams }: PageProps<"/student
       ) : (
         <div className="card mt-8 p-10 text-center">
           <p className="text-lg font-semibold">No students match yet.</p>
-          <p className="mt-1 text-ink/60">Try fewer filters or different words.</p>
+          <p className="mt-1 text-ink/70">Try fewer filters or different words.</p>
           <Link href="/students" className="btn-secondary mt-5">See all students</Link>
         </div>
       )}

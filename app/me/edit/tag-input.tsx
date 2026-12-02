@@ -55,7 +55,7 @@ export function TagInput({ id, values, onChange, placeholder, max }: Props) {
         onBlur={commit}
         placeholder={values.length >= max ? "Limit reached" : placeholder}
         disabled={values.length >= max}
-        className="min-w-[8rem] flex-1 bg-transparent py-0.5 text-[15px] outline-none placeholder:text-ink/40"
+        className="min-w-[8rem] flex-1 bg-transparent py-0.5 text-[15px] outline-none placeholder:text-ink/55"
       />
     </div>
   );

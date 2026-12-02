@@ -38,7 +38,7 @@ export function DirectoryFiltersForm({ facets, filters, q }: Props) {
         </label>
       </details>
       {active ? (
-        <Link href="/students" className="mt-3 inline-block text-sm text-ink/60 underline-offset-2 hover:underline">Clear all</Link>
+        <Link href="/students" className="mt-3 inline-block text-sm text-ink/70 underline-offset-2 hover:underline">Clear all</Link>
       ) : null}
     </form>
   );

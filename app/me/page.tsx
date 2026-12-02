@@ -38,7 +38,7 @@ export default async function MePage({ searchParams }: PageProps<"/me">) {
         <div>
           <p className="eyebrow">Your directory profile</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight">Hi {p.fullName.split(" ")[0] || "there"}</h1>
-          <p className="mt-1 text-ink/65">
+          <p className="mt-1 text-ink/70">
             Status:{" "}
             <strong className={isLive ? "text-emerald-700" : "text-ink"} data-testid="profile-status">
               {isLive ? "Live in the directory" : "Private draft"}
@@ -52,7 +52,7 @@ export default async function MePage({ searchParams }: PageProps<"/me">) {
       <ol className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Progress">
         {steps.map((s) => (
           <li key={s.n} className={`rounded-2xl p-4 ring-1 ring-inset ${s.done ? "bg-lavender ring-lilac/50" : "bg-white ring-ink/10"}`}>
-            <span className={`text-xs font-semibold ${s.done ? "text-spark" : "text-ink/45"}`}>{s.done ? "Done" : `Step ${s.n}`}</span>
+            <span className={`text-xs font-semibold ${s.done ? "text-spark" : "text-ink/70"}`}>{s.done ? "Done" : `Step ${s.n}`}</span>
             <span className="mt-0.5 block font-semibold">{s.title}</span>
           </li>
         ))}
@@ -63,7 +63,7 @@ export default async function MePage({ searchParams }: PageProps<"/me">) {
         <h2 className="mt-1 mb-4 text-lg font-semibold">Consent</h2>
         <ConsentControl consentGiven={p.consentGiven} guardianConfirmed={p.guardianConfirmed} />
         {p.consentEvents.length ? (
-          <details className="mt-4 text-sm text-ink/65">
+          <details className="mt-4 text-sm text-ink/70">
             <summary className="cursor-pointer font-medium">Consent history ({p.consentEvents.length})</summary>
             <ul className="mt-2 space-y-1">
               {p.consentEvents.map((e) => (
@@ -80,7 +80,7 @@ export default async function MePage({ searchParams }: PageProps<"/me">) {
       <section className="card mt-6 p-6">
         <p className="eyebrow">Steps 2 and 3</p>
         <h2 className="mt-1 text-lg font-semibold">Upload and review</h2>
-        <p className="mt-1 mb-4 text-sm text-ink/65">
+        <p className="mt-1 mb-4 text-sm text-ink/70">
           {hasContent
             ? `${p.skills.length} skills, ${p.projects.length} projects. Uploads: ${p.uploads.length}.`
             : "Upload your resume or describe your projects. AI drafts the card; you check it."}
@@ -92,7 +92,7 @@ export default async function MePage({ searchParams }: PageProps<"/me">) {
         <p className="eyebrow">Step 4</p>
         <h2 className="mt-1 mb-2 text-lg font-semibold">Publish</h2>
         {!isLive && blockers.length ? (
-          <ul className="mb-4 list-disc pl-5 text-sm text-ink/65">{blockers.map((b) => <li key={b}>{b}</li>)}</ul>
+          <ul className="mb-4 list-disc pl-5 text-sm text-ink/70">{blockers.map((b) => <li key={b}>{b}</li>)}</ul>
         ) : null}
         <PublishControl isLive={isLive} slug={p.slug} />
       </section>
