@@ -34,6 +34,6 @@ export async function GET(req: Request) {
         match_reasons: h.reasons,
       })),
     },
-    { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=0, s-maxage=30" } },
+    { headers: { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" } },
   );
 }

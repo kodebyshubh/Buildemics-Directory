@@ -10,6 +10,7 @@ if (typeof g.Iterator === "undefined") {
 // Vercel caps request bodies at 4.5 MB, so 4 MB leaves room for the multipart envelope.
 export const MAX_PDF_BYTES = 4 * 1024 * 1024;
 const MIN_CHARS_PER_PAGE = 120;
+const MAX_PAGES = 8;
 
 export class InvalidPdfError extends Error {
   constructor(message: string) {
@@ -64,12 +65,14 @@ export async function pdfToText(bytes: Uint8Array): Promise<PdfText> {
   try {
     const doc = await getDocumentProxy(new Uint8Array(bytes));
     pages = doc.numPages;
+    if (pages > MAX_PAGES) throw new InvalidPdfError(`Please upload a resume of ${MAX_PAGES} pages or fewer.`);
     const out = await extractText(doc, { mergePages: true });
     text = tidyText(Array.isArray(out.text) ? out.text.join("\n") : out.text);
     const links = await hyperlinks(doc);
     // Resumes often hide URLs behind "GitHub"/"LinkedIn" labels; add them so they count as source.
     if (links.length) text = `${text}\n\nLinks in document:\n${links.join("\n")}`;
-  } catch {
+  } catch (error: unknown) {
+    if (error instanceof InvalidPdfError) throw error;
     throw new InvalidPdfError("Could not read this PDF. Is it password protected or damaged?");
   }
   if (text.length >= MIN_CHARS_PER_PAGE * Math.min(pages, 2)) return { text, pages, mode: "TEXT" };

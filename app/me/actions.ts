@@ -1,6 +1,5 @@
 "use server";
 
-import { del } from "@vercel/blob";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -8,6 +7,7 @@ import { prisma } from "@/lib/db";
 import { pingIndexNow } from "@/lib/indexnow";
 import { profileInputSchema, publishBlockers } from "@/lib/profile/edit-schema";
 import { reindexProfile } from "@/lib/profile/indexing";
+import { deleteProfileCompletely } from "@/lib/profile/delete";
 import { findHiddenLeaks } from "@/lib/profile/leaks";
 import { getOrCreateMyProfile } from "@/lib/profile/owner";
 import { slugFitsName, uniqueSlug } from "@/lib/profile/slug";
@@ -92,7 +92,14 @@ export async function saveProfileAction(raw: unknown): Promise<ActionResult> {
   }
   refreshPublic(slug);
   if (slug !== profile.slug) refreshPublic(profile.slug);
-  const leaks = findHiddenLeaks(fields, [fields.headline, fields.bio, ...projects.flatMap((p) => [p.title, p.summary, p.role])]);
+  const leaks = findHiddenLeaks(fields, [
+    fields.headline,
+    fields.bio,
+    ...fields.skills,
+    ...fields.subjects,
+    ...links.flatMap((l) => [l.label, l.url]),
+    ...projects.flatMap((p) => [p.title, p.summary, p.role, p.url, ...p.tools]),
+  ]);
   const base = live ? "Saved. Your public profile is updated." : "Draft saved.";
   if (leaks.length) {
     return {
@@ -129,18 +136,6 @@ export async function unpublishAction(): Promise<ActionResult> {
 /** Deletes the profile, projects, uploads (including stored resume files) and consent log. */
 export async function deleteMyDataAction(): Promise<void> {
   const profile = await myProfile();
-  const uploads = await prisma.upload.findMany({ where: { profileId: profile.id, blobUrl: { not: null } }, select: { blobUrl: true } });
-  const urls = uploads.map((u) => u.blobUrl).filter((u): u is string => Boolean(u));
-  if (urls.length) {
-    try {
-      await del(urls);
-    } catch {
-      // Blob cleanup is retried on next delete; the DB rows are removed regardless.
-    }
-  }
-  const wasLive = profile.status === "PUBLISHED";
-  await prisma.profile.delete({ where: { id: profile.id } });
-  refreshPublic(profile.slug);
-  if (wasLive) await pingIndexNow([`/s/${profile.slug}`]);
+  await deleteProfileCompletely(profile.id);
   redirect("/me?deleted=1");
 }

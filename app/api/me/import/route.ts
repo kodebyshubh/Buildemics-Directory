@@ -1,19 +1,36 @@
-import { put } from "@vercel/blob";
+import { del, put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { extractProfile, ExtractionError } from "@/lib/ai/extract";
 import { InvalidPdfError, MAX_PDF_BYTES, pdfToText } from "@/lib/ai/pdf";
 import { getOrCreateMyProfile } from "@/lib/profile/owner";
+import { clientIp, hit } from "@/lib/rate-limit";
 import { getSessionUser } from "@/lib/session";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const MAX_NOTES = 8_000;
+const MAX_BODY = MAX_PDF_BYTES + MAX_NOTES * 4 + 64 * 1024;
 const RUNS_PER_HOUR = 8;
 
 function fail(status: number, error: string) {
   return NextResponse.json({ ok: false, error }, { status });
+}
+
+/** Keeps only the newest stored resume per student (older files are deleted from Blob). */
+async function storeResume(profileId: string, bytes: Uint8Array): Promise<string | null> {
+  const old = await prisma.upload.findMany({ where: { profileId, kind: "RESUME", blobUrl: { not: null } }, select: { id: true, blobUrl: true } });
+  try {
+    const blob = await put(`resumes/${profileId}/resume.pdf`, Buffer.from(bytes), { access: "private", contentType: "application/pdf", addRandomSuffix: true });
+    if (old.length) {
+      await del(old.map((u) => u.blobUrl as string)).catch(() => undefined);
+      await prisma.upload.updateMany({ where: { id: { in: old.map((u) => u.id) } }, data: { blobUrl: null } });
+    }
+    return blob.url;
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -23,12 +40,12 @@ function fail(status: number, error: string) {
 export async function POST(req: Request) {
   const user = await getSessionUser();
   if (!user) return fail(401, "Please log in first.");
-  const profile = await getOrCreateMyProfile(user);
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return fail(413, "Upload is too large. PDFs must be under 4 MB.");
 
-  const recent = await prisma.extractionRun.count({
-    where: { profileId: profile.id, createdAt: { gte: new Date(Date.now() - 3_600_000) } },
-  });
-  if (recent >= RUNS_PER_HOUR) return fail(429, "You have used the AI 8 times this hour. Edit by hand or try again later.");
+  // Counted before any work, so failed PDFs and parallel requests use up the quota too.
+  const allowed = (await hit(`import:user:${user.id}`, RUNS_PER_HOUR, 3600)) && (await hit(`import:ip:${await clientIp()}`, 30, 3600));
+  if (!allowed) return fail(429, "You have used the AI 8 times this hour. Edit by hand or try again later.");
+  const profile = await getOrCreateMyProfile(user);
 
   let form: FormData;
   try {
@@ -54,17 +71,7 @@ export async function POST(req: Request) {
       return fail(422, error instanceof InvalidPdfError ? error.message : "Could not read this PDF.");
     }
     // Stored privately (never linked publicly) so the student can re-run extraction later.
-    let blobUrl: string | null = null;
-    try {
-      const blob = await put(`resumes/${profile.id}/resume.pdf`, Buffer.from(bytes), {
-        access: "private",
-        contentType: "application/pdf",
-        addRandomSuffix: true,
-      });
-      blobUrl = blob.url;
-    } catch {
-      blobUrl = null;
-    }
+    const blobUrl = await storeResume(profile.id, bytes);
     await prisma.upload.create({
       data: { profileId: profile.id, kind: "RESUME", blobUrl, fileName: file.name.slice(0, 120), extractedText: parts[0], mode },
     });

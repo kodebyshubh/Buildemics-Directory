@@ -24,4 +24,4 @@ export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = { matcher: ["/s/:slug", "/s/:slug/data.json"] };
+export const config = { matcher: ["/s/:slug", "/s/:slug/data.json", "/s/:slug/opengraph-image"] };

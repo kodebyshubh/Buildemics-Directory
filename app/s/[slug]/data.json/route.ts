@@ -14,6 +14,6 @@ export async function GET(_req: Request, ctx: RouteContext<"/s/[slug]/data.json"
     );
   }
   return NextResponse.json(profileToData(p), {
-    headers: { "Cache-Control": "public, max-age=0, s-maxage=60", "Access-Control-Allow-Origin": "*" },
+    headers: { "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" },
   });
 }

@@ -14,7 +14,11 @@ export async function getOrCreateMyProfile(user: SessionUser) {
   const existing = await prisma.profile.findUnique({ where: { userId: user.id }, include: OWNER_INCLUDE });
   if (existing) return existing;
   const slug = await uniqueSlug(user.name, async (s) => (await prisma.profile.count({ where: { slug: s } })) > 0);
-  return prisma.profile.create({ data: { userId: user.id, slug, fullName: user.name }, include: OWNER_INCLUDE });
+  // Privacy-first defaults for minors: email and city start hidden; students can show them.
+  return prisma.profile.create({
+    data: { userId: user.id, slug, fullName: user.name, hiddenFields: ["contactEmail", "city"] },
+    include: OWNER_INCLUDE,
+  });
 }
 
 export type MyProfile = Awaited<ReturnType<typeof getOrCreateMyProfile>>;

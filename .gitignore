@@ -33,3 +33,6 @@ npm-debug.log*
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# real resumes for local eval only
+/eval/private/

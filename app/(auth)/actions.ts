@@ -5,6 +5,11 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { DEMO_EMAIL, DEMO_NAME, demoPassword } from "@/lib/demo";
+import { resetStaleDemoProfile } from "@/lib/profile/delete";
+import { clientIp, hit } from "@/lib/rate-limit";
+import { safeNext } from "@/lib/safe-next";
+
+const TOO_MANY = { error: "Too many attempts. Wait a few minutes and try again." };
 
 export interface AuthState {
   error: string | null;
@@ -20,12 +25,6 @@ const signupSchema = loginSchema.extend({
   password: z.string().min(8, "Use at least 8 characters.").max(200),
 });
 
-/** Only same-site relative paths are allowed as redirect targets (no open redirect). */
-function safeNext(raw: FormDataEntryValue | null): string {
-  const next = typeof raw === "string" ? raw : "";
-  return next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/me";
-}
-
 function authErrorMessage(error: unknown, fallback: string): string {
   const msg = error instanceof Error ? error.message : "";
   if (/invalid email or password/i.test(msg)) return "Wrong email or password.";
@@ -37,6 +36,9 @@ function authErrorMessage(error: unknown, fallback: string): string {
 export async function loginAction(_: AuthState, form: FormData): Promise<AuthState> {
   const parsed = loginSchema.safeParse({ email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
+  const ip = await clientIp();
+  // Server actions call auth.api directly, so Better Auth's HTTP rate limit does not apply here.
+  if (!(await hit(`login:ip:${ip}`, 20, 600)) || !(await hit(`login:email:${parsed.data.email.toLowerCase()}`, 8, 600))) return TOO_MANY;
   try {
     await auth.api.signInEmail({ body: parsed.data, headers: await headers() });
   } catch (error: unknown) {
@@ -49,6 +51,7 @@ export async function signupAction(_: AuthState, form: FormData): Promise<AuthSt
   const parsed = signupSchema.safeParse({ name: form.get("name"), email: form.get("email"), password: form.get("password") });
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   if (parsed.data.email.toLowerCase() === DEMO_EMAIL) return { error: "That email is reserved." };
+  if (!(await hit(`signup:ip:${await clientIp()}`, 5, 3600))) return TOO_MANY;
   try {
     await auth.api.signUpEmail({ body: parsed.data, headers: await headers() });
   } catch (error: unknown) {
@@ -59,6 +62,7 @@ export async function signupAction(_: AuthState, form: FormData): Promise<AuthSt
 
 /** One-click demo: signs into the shared demo student, creating it on first use. */
 export async function demoLoginAction(): Promise<void> {
+  if (!(await hit(`demo:ip:${await clientIp()}`, 30, 3600))) redirect("/login?error=rate");
   const body = { email: DEMO_EMAIL, password: demoPassword() };
   const h = await headers();
   try {
@@ -66,6 +70,8 @@ export async function demoLoginAction(): Promise<void> {
   } catch {
     await auth.api.signUpEmail({ body: { ...body, name: DEMO_NAME }, headers: h });
   }
+  // Shared account: anything left untouched for 30 minutes is wiped so each reviewer starts clean.
+  await resetStaleDemoProfile();
   redirect("/me");
 }
 

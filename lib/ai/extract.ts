@@ -15,7 +15,8 @@ Rules:
 - If something is not in the document, return null (or an empty list).
 - For every sourced value give "evidence": a short exact quote (under 15 words) copied from the document.
 - grade: the school grade/class as an integer 1-12 ("Class XI" = 11, "Grade 9" = 9). College/university students: null.
-- school: the CURRENT school or institution only.
+- school: the CURRENT school or institution only (name only, without the city).
+- city: the city or town of the student or school. It often follows the school name, e.g. "XYZ School, Chennai" gives city "Chennai".
 - skills: concrete skills, tools, programming languages, lab techniques. No soft-skill fluff unless explicit.
 - subjects: academic subjects or research fields the student works in.
 - projects: kind RESEARCH for research work (papers, mentored research, experiments), PROJECT for builds/apps/other.

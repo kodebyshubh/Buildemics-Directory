@@ -60,6 +60,23 @@ function isHttpUrl(url: string): boolean {
  * - emails and links must appear literally; grade must be 1-12
  * - headline and bio are flagged "generated" for review
  */
+const ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
+
+/** "Class XII", "12th grade", "Grade 12", "कक्षा 9": the quote must exist and name the same grade. */
+function gradeGrounded(index: ReturnType<typeof indexSource>, source: string, grade: number, evidence: string | null): FieldFlag["status"] {
+  if (!evidence || !source.toLowerCase().includes(evidence.trim().toLowerCase())) return ground(index, String(grade), evidence);
+  const tokens = evidence.toLowerCase().split(/[^a-z0-9]+/);
+  return tokens.includes(String(grade)) || tokens.includes(ROMAN[grade]) || tokens.some((t) => t === `${grade}th` || t === `${grade}st` || t === `${grade}nd` || t === `${grade}rd`)
+    ? "verified"
+    : "unverified";
+}
+
+/** "PRIYA VENKATESH" -> "Priya Venkatesh"; mixed-case names are left alone. */
+export function tidyName(name: string | null): string | null {
+  if (!name || name !== name.toUpperCase() || !/[A-Z]/.test(name)) return name;
+  return name.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_m, pre: string, c: string) => pre + c.toUpperCase());
+}
+
 export function verifyExtraction(raw: RawExtraction, source: string): ExtractedProfile {
   const index = indexSource(source);
   const flags: Record<string, FieldFlag> = {};
@@ -78,7 +95,7 @@ export function verifyExtraction(raw: RawExtraction, source: string): ExtractedP
   flags.grade =
     grade === null
       ? { status: "missing", note: "No school grade (1-12) found." }
-      : { status: ground(index, String(grade), raw.grade.evidence), note: "Check your grade.", evidence: raw.grade.evidence };
+      : { status: gradeGrounded(index, source, grade, raw.grade.evidence), note: "Check your grade.", evidence: raw.grade.evidence };
 
   const keptSkills: string[] = [];
   const removedSkills: string[] = [];
@@ -131,7 +148,7 @@ export function verifyExtraction(raw: RawExtraction, source: string): ExtractedP
   if (bio) flags.bio = { status: "generated", note: "Written by AI from your upload. Edit freely." };
 
   return {
-    fullName,
+    fullName: tidyName(fullName),
     contactEmail: email,
     school,
     grade,

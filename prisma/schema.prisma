@@ -232,3 +232,12 @@ model ExtractionRun {
   @@index([profileId, createdAt])
   @@map("extraction_run")
 }
+
+/// Fixed-window rate limit counters (free, works across serverless instances).
+model RateLimitBucket {
+  key     String   @id
+  count   Int      @default(0)
+  resetAt DateTime
+
+  @@map("rate_limit_bucket")
+}

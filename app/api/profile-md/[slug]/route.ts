@@ -14,6 +14,6 @@ export async function GET(_req: Request, ctx: RouteContext<"/api/profile-md/[slu
     });
   }
   return new Response(profileToMarkdown(p), {
-    headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "public, max-age=0, s-maxage=60" },
+    headers: { "Content-Type": "text/markdown; charset=utf-8", "Cache-Control": "no-store" },
   });
 }
