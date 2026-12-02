@@ -5,20 +5,17 @@ const optional = z.string().trim().optional().transform((v) => (v ? v : undefine
 /** Server-side env schema. Values are never logged; only names appear in errors. */
 export const envSchema = z.object({
   DATABASE_URL: z.string().url(),
-  DIRECT_URL: optional,
+  DATABASE_URL_UNPOOLED: optional,
   GROQ_API_KEYS: z.string().min(1),
   GROQ_MODEL: optional,
   GROQ_FAST_MODEL: optional,
-  GROQ_VISION_MODEL: optional,
   GEMINI_API_KEY: optional,
+  GEMINI_VISION_MODEL: optional,
   BLOB_READ_WRITE_TOKEN: z.string().min(1),
   BETTER_AUTH_SECRET: z.string().min(32),
   BETTER_AUTH_URL: z.string().url(),
   NEXT_PUBLIC_SITE_URL: z.string().url(),
-  GOOGLE_CLIENT_ID: optional,
-  GOOGLE_CLIENT_SECRET: optional,
   INDEXNOW_KEY: optional,
-  ADMIN_EMAILS: optional,
 });
 
 export type Env = z.infer<typeof envSchema>;

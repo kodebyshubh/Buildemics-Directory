@@ -15,7 +15,8 @@
     "postinstall": "prisma generate",
     "db:seed": "tsx scripts/seed.ts",
     "test:e2e": "playwright test",
-    "eval": "tsx eval/run.ts"
+    "eval": "tsx eval/run.ts",
+    "admin:feature": "tsx scripts/feature.ts"
   },
   "dependencies": {
     "@neon/config": "^1.14.14",
