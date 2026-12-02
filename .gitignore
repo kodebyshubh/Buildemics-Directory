@@ -1,0 +1,30 @@
+# personal build notes (never commit)
+zdnd/
+CLAUDE.md
+
+# env
+.env
+.env.*
+!.env.example
+.env*.local
+
+# deps and build
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# misc
+.DS_Store
+*.log
+.vercel
+.pnp
+.pnp.*
+*.pem
+npm-debug.log*
+.neon
+
+/lib/generated/prisma
