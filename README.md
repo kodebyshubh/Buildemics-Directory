@@ -2,7 +2,7 @@
 
 A public, searchable directory of Buildemics school students. Students log in, give consent, upload a resume or describe their projects, review an AI-drafted profile, and publish it. The directory, every profile page, and machine-readable versions of each profile are built so that search engines and AI assistants (ChatGPT, Claude, Perplexity) can read them.
 
-- **Live:** `https://<deployment>.vercel.app` (link in the submission email)
+- **Live:** https://buildemics-directory-roan.vercel.app
 - **Test login:** on `/login`, click **Try the demo student account**. No password is needed. The demo account is shared and resets after 30 minutes without activity.
 
 ## What it does
